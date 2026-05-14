@@ -4,40 +4,25 @@ export const STATUS = {
   OPEN: 'OPEN',
 } as const;
 
-export type StatusStrings = keyof typeof STATUS;
+export const PRIORITY = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+} as const;
 
-export class CreateTicketDto {
-  id!: string;
-  title!: string;
-  description!: string;
-  status!: StatusStrings;
-  priority!: string;
-  reporter!: string;
-  assignee!: string;
-  createdAt!: string;
-  updatedAt!: string;
-}
-export class UpdateTicketDto {
-  title!: string;
-  description!: string;
-  status!: StatusStrings;
-  priority!: string;
-  reporter!: string;
-  assignee!: string;
-  createdAt!: string;
-  updatedAt!: string;
-}
+export type StatusStrings = keyof typeof STATUS;
 
 export interface ITicket {
   id: string;
   title: string;
   description: string;
-  status: StatusStrings;
+  status: string;
   priority: string;
   reporter: string;
   assignee: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt: Date;
+  updatedAt: Date | null;
 }
 
 export class UpdateStatusDto {
